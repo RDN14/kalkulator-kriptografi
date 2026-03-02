@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kalkulator Kriptografi Klasik</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="wrap">
+    <h1>Kalkulator Kriptografi Klasik</h1>
+    <p class="muted">Vigenere • Affine • Playfair • Hill • Enigma</p>
+  </header>
+
+  <main class="wrap grid">
+    <section class="card">
+      <h2>Input</h2>
+
+      <label>Algoritma</label>
+      <select id="algo">
+        <option value="vigenere">Vigenere (A–Z)</option>
+        <option value="affine">Affine (A–Z)</option>
+        <option value="playfair">Playfair (A–Z)</option>
+        <option value="hill">Hill 2×2 (A–Z)</option>
+        <option value="enigma">Enigma (simplified)</option>
+      </select>
+
+      <div class="row">
+        <button id="btnEnc" class="primary">Enkripsi</button>
+        <button id="btnDec">Dekripsi</button>
+        <button id="btnSwap">Tukar</button>
+        <button id="btnClear" class="danger">Clear</button>
+      </div>
+
+      <label>Plaintext / Ciphertext</label>
+      <textarea id="inputText" rows="7" placeholder="Tulis teks di sini..."></textarea>
+
+      <label>Output</label>
+      <textarea id="outputText" rows="7" placeholder="Hasil muncul di sini..." readonly></textarea>
+
+      <div class="row">
+        <button id="btnCopy">Copy Output</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Parameter</h2>
+
+      <!-- VIGENERE -->
+      <div class="panel" data-panel="vigenere">
+        <h3>Vigenere</h3>
+        <label>Key (huruf A–Z)</label>
+        <input id="vigKey" type="text" value="KUNCI" />
+        <p class="muted">Non-huruf akan dibiarkan apa adanya.</p>
+      </div>
+
+      <!-- AFFINE -->
+      <div class="panel" data-panel="affine">
+        <h3>Affine</h3>
+        <label>a (harus coprime dengan 26)</label>
+        <input id="affA" type="number" value="5" min="0" />
+        <label>b (0..25)</label>
+        <input id="affB" type="number" value="8" min="0" max="25" />
+        <p class="muted">Rumus: E(x)= (a·x + b) mod 26</p>
+      </div>
+
+      <!-- PLAYFAIR -->
+      <div class="panel" data-panel="playfair">
+        <h3>Playfair (A–Z)</h3>
+        <label>Key (huruf A–Z)</label>
+        <input id="pfKey" type="text" value="RAHASIA" />
+        <label>Filler (untuk pasangan ganda / ganjil)</label>
+        <input id="pfFiller" type="text" value="X" maxlength="1" />
+        <div class="row">
+          <button id="btnShowPF">Tampilkan Tabel</button>
+        </div>
+        <pre id="pfTable" class="mono muted small"></pre>
+        <p class="muted small">
+          Catatan: Playfair biasanya 25 huruf (I/J digabung). Di sini dipakai grid 5×6 untuk menampung 26 huruf A–Z.
+        </p>
+      </div>
+
+      <!-- HILL -->
+      <div class="panel" data-panel="hill">
+        <h3>Hill Cipher 2×2</h3>
+        <label>Matriks K (format: a b; c d)</label>
+        <input id="hillKey" type="text" value="3 3; 2 5" />
+        <label>Padding (jika panjang ganjil)</label>
+        <input id="hillPad" type="text" value="X" maxlength="1" />
+        <p class="muted small">Syarat: det(K) harus punya invers modulo 26.</p>
+      </div>
+
+      <!-- ENIGMA -->
+      <div class="panel" data-panel="enigma">
+        <h3>Enigma (Simplified)</h3>
+
+        <label>Rotors (kiri → kanan)</label>
+        <div class="row">
+          <select id="enRotorL"></select>
+          <select id="enRotorM"></select>
+          <select id="enRotorR"></select>
+        </div>
+
+        <label>Ring setting (1..26)</label>
+        <div class="row">
+          <input id="enRingL" type="number" min="1" max="26" value="1" />
+          <input id="enRingM" type="number" min="1" max="26" value="1" />
+          <input id="enRingR" type="number" min="1" max="26" value="1" />
+        </div>
+
+        <label>Posisi awal (A..Z)</label>
+        <div class="row">
+          <input id="enPosL" type="text" maxlength="1" value="A" />
+          <input id="enPosM" type="text" maxlength="1" value="A" />
+          <input id="enPosR" type="text" maxlength="1" value="A" />
+        </div>
+
+        <label>Plugboard pairs (contoh: AB CD EF)</label>
+        <input id="enPlug" type="text" placeholder="AB CD EF" />
+
+        <p class="muted small">
+          Enigma bersifat simetris: “Enkripsi” dan “Dekripsi” sama (asal setelan sama).
+        </p>
+      </div>
+
+      <div id="status" class="status muted"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
